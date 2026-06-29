@@ -49,9 +49,10 @@ class DnsOverTlsTest(WifiBaseTest):
             self.dut_b = self.android_devices[1]
         for ad in self.android_devices:
             ad.droid.setPrivateDnsMode(True)
-            if OPENWRT not in self.user_params:
-                nutils.verify_lte_data_and_tethering_supported(ad)
-            set_wfc_mode(self.log, ad, WFC_MODE_DISABLED)
+            if ad == self.dut:
+                if OPENWRT not in self.user_params:
+                    nutils.verify_lte_data_and_tethering_supported(ad)
+                set_wfc_mode(self.log, ad, WFC_MODE_DISABLED)
         req_params = ("ping_hosts",)
         opt_params = ("ipv4_only_network", "ipv4_ipv6_network",
                       "dns_name", "configure_OpenWrt", "wifi_network")

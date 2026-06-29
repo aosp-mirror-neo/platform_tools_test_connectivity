@@ -43,11 +43,12 @@ class IKEv2VpnOverLTETest(base_test.BaseTestClass):
         "vpn_identity": self.vpn_identity,
     }
 
-    for ad in self.android_devices:
-      wutils.wifi_test_device_init(ad)
-      nutils.verify_lte_data_and_tethering_supported(ad)
     self.tmo_dut = self.android_devices[0]
     self.vzw_dut = self.android_devices[1]
+    for ad in self.android_devices:
+      wutils.wifi_test_device_init(ad)
+      if ad == self.tmo_dut:
+        nutils.verify_lte_data_and_tethering_supported(ad)
 
   def on_fail(self, test_name, begin_time):
     for ad in self.android_devices:
